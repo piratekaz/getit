@@ -204,6 +204,15 @@ body[data-v=dashboard] .top h1,body[data-v=schedule] .top h1{display:none}
 .hp{height:3px;border-radius:9px;background:rgba(255,255,255,.3);overflow:hidden}.hp i{display:block;height:100%;background:#fff;border-radius:9px}
 .hk{position:absolute!important;right:18px;bottom:34px;display:flex;align-items:center;gap:4px;font-size:12.5px;z-index:1}.hk .ic{margin:0}
 .sh{display:flex;justify-content:space-between;align-items:center;margin:4px 2px 12px}.sh h3{margin:0;font-size:18px}.sh a,.sh span{color:var(--mut);font-size:13px;text-decoration:none;font-weight:600}
+.dash-banner{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 18px;margin:18px 0 12px;border:1px solid var(--ln);border-radius:18px;background:linear-gradient(120deg,var(--sage),var(--sf));}
+.dash-banner .eyebrow{display:block;margin-bottom:3px;color:var(--mut);font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.dash-banner h3{margin:0;font-size:19px;letter-spacing:-.03em}
+.dash-banner p{margin:3px 0 0;color:var(--mut);font-size:12px}
+.dash-banner a{flex:none;color:var(--ab);font-size:13px;font-weight:800;text-decoration:none}
+.dash-banner.tasks-banner{background:linear-gradient(120deg,#24372f,#3b5547);border-color:#3b5547;color:#fff}
+.dash-banner.tasks-banner .eyebrow,.dash-banner.tasks-banner p{color:#d7e2d8}
+.dash-banner.tasks-banner a{color:#fff}
+
 .pj{display:flex;gap:12px;overflow-x:auto;margin:0 -2px 24px;padding:2px 2px 10px;scroll-snap-type:x mandatory;scrollbar-width:none}.pj::-webkit-scrollbar{display:none}
 .pc{flex:none;width:152px;scroll-snap-align:start;background:var(--sf);border-radius:18px;padding:8px;text-decoration:none;color:inherit;display:grid;gap:3px;align-content:start;box-shadow:var(--sh)}
 .pt{height:84px;border-radius:12px;margin-bottom:6px;position:relative}
@@ -321,14 +330,14 @@ const taskLine=t=>`<div class="tl${t.done?' done':''}"><button class="ck${t.done
 const VIEWS={
 dashboard(){const n=today(),ws=weekStart(n),we=addDays(ws,6),h=new Date().getHours(),g=h<12?'morning':h<18?'afternoon':'evening',nm=S.set.name.trim();
  const wk=S.tasks.filter(t=>t.done?(t.doneAt>=ws&&t.doneAt<=we):(t.due&&t.due<=we)),wd=wk.filter(t=>t.done).length,wp=wk.length?Math.round(wd/wk.length*100):0;
- const G=S.goals.filter(x=>gprog(x)<100||!x.ms.length).slice(0,6),TT=S.tasks.filter(t=>(!t.done&&t.due&&t.due<=n)||(t.done&&t.doneAt===n));
+ const G=S.goals.filter(x=>gprog(x)<100||!x.ms.length).slice(0,6),TT=S.tasks.filter(t=>(!t.done&&t.due&&t.due<=n)||(t.done&&t.doneAt===n)),RT=S.tasks.filter(t=>!t.done);
  const th=[['#2d3e36','#7d9a82'],['#e8e2d0','#c3cdb7'],['#d9d6cc','#a5af9f'],['#34423b','#8da68f']];
  const hero=`<a class="hero" href="#tasks"><svg class="hs" viewBox="0 0 400 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a7b6aa"/><stop offset="1" stop-color="#3b4f44"/></linearGradient></defs><rect width="400" height="140" fill="url(#hg)"/><path d="M0 90l60-44 50 32 70-54 80 64 60-38 80 48v42H0z" fill="#566c5f" opacity=".85"/><path d="M0 110l70-32 60 26 90-42 70 42 110-26v64H0z" fill="#2b3d33"/><g fill="#18261f"><path d="M18 140l12-48 12 48zM48 140l10-38 10 38zM330 140l12-54 12 54zM362 140l10-40 10 40z"/></g></svg><small>This week</small><div class="hn"><b>${wd}</b> / ${wk.length}<small>tasks</small></div><div class="hp"><i style="width:${wp}%"></i></div><span class="hk">Keep going ${ic('right',15)}</span></a>`;
  const pj=G.length?G.map((x,i)=>{const p=gprog(x),c=th[i%4];return `<a class="pc" href="#goals"><div class="pt" style="background:linear-gradient(135deg,${c[0]},${c[1]})"><span class="bd">${p?'In progress':'Not started'}</span></div><b>${esc(x.title)}</b><small>${x.type==='long'?'Long-term':'Short-term'}</small><span class="pr">${p}%</span><div class="hp"><i style="width:${p}%"></i></div></a>`}).join(''):`<a class="pc" href="#goals"><div class="pt" style="background:linear-gradient(135deg,${th[0][0]},${th[0][1]})"></div><b>Set your first goal</b><small>Break it into small steps</small></a>`;
  return `<h2 class="hi">Good ${g},<br><b>${nm?esc(nm):'friend'} 👋</b></h2><p class="mut sub1">Build what you love. One step at a time.</p>${hero}
- <div class="sh"><h3>Current goals</h3><a href="#goals">See all ›</a></div><div class="pj">${pj}</div>
- <div class="sh"><h3>Today’s tasks</h3><span>${TT.length} task${TT.length===1?'':'s'}</span></div>
- <div class="card list">${TT.length?TT.map(taskLine).join(''):empty('Nothing due today. Tap + to add a task.')}</div><p class="hand">Better than yesterday</p>`},
+ <section class="dash-banner"><div><span class="eyebrow">Your progress</span><h3>Current goals</h3><p>${G.length} active goal${G.length===1?'':'s'} — keep moving forward.</p></div><a href="#goals">See all ›</a></section><div class="pj">${pj}</div>
+ <section class="dash-banner tasks-banner"><div><span class="eyebrow">One step at a time</span><h3>Remaining tasks</h3><p>${RT.length} task${RT.length===1?'':'s'} left to complete.</p></div><a href="#tasks">View tasks ›</a></section>
+ <div class="card list">${RT.length?RT.slice(0,6).map(taskLine).join(''):empty('All caught up. Add a task whenever you need one.')}</div><p class="hand">Better than yesterday</p>`},
 schedule(){const n=today(),ws=weekStart(C.d),d=D(C.d),it=itemsOn(C.d),now=ldt(new Date()).slice(11);
  const strip=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((l,i)=>{const k=addDays(ws,i);return `<button class="wd${k===C.d?' sel':''}${k===n?' td':''}" data-a="sday" data-id="${k}"><small>${l}</small><b>${+k.slice(8)}</b></button>`}).join('');
  const tm=x=>{if(!x.tm)return 'Anytime';const[hh,mm]=x.tm.split(':');return ((+hh%12)||12)+':'+mm+' '+(+hh<12?'AM':'PM')};
