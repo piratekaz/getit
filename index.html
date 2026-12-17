@@ -288,7 +288,7 @@ const lines=(old,txt)=>txt.split('\n').map(s=>s.trim()).filter(Boolean).map(s=>(
 function streak(h){let n=0;if(h.freq==='daily'){let k=today();if(!h.log[k])k=addDays(k,-1);while(h.log[k]){n++;k=addDays(k,-1)}return n}
  const has=w=>[0,1,2,3,4,5,6].some(i=>h.log[addDays(w,i)]);let w=weekStart(today());if(!has(w))w=addDays(w,-7);while(has(w)){n++;w=addDays(w,-7)}return n}
 function itemsOn(k){const r=[];S.tasks.forEach(t=>t.due===k&&r.push({ty:'task',id:t.id,t:t.title,tm:'',done:t.done}));S.rem.forEach(x=>x.at.slice(0,10)===k&&r.push({ty:'rem',id:x.id,t:x.title,tm:x.at.slice(11),done:x.done}));S.ev.forEach(x=>x.date===k&&r.push({ty:'ev',id:x.id,t:x.title,tm:x.time||''}));return r.sort((a,b)=>a.tm.localeCompare(b.tm))}
-const calChip=x=>`<button class="cal ${x.ty}${x.done?' dn':''}" data-a="${{task:'tedit',rem:'redit',ev:'eedit'}[x.ty]}" data-id="${x.id}">${x.tm?`<b>${esc(x.tm)}</b> `:''}${esc(x.t)}</button>`;
+const calChip=x=>`<button class="cal ${x.ty}${x.done?' dn':''}" data-a="${{task:'tview',rem:'redit',ev:'eedit'}[x.ty]}" data-id="${x.id}">${x.tm?`<b>${esc(x.tm)}</b> `:''}${esc(x.t)}</button>`;
 function adv(r){const d=new Date(r.at),now=new Date();do{if(r.rep==='daily')d.setDate(d.getDate()+1);else if(r.rep==='weekly')d.setDate(d.getDate()+7);else if(r.rep==='monthly')d.setMonth(d.getMonth()+1);else d.setDate(d.getDate()+Math.max(1,+r.every||1))}while(d<=now);r.at=ldt(d);r.n=0}
 function checkRem(){const n=ldt(new Date());let ch=0;S.rem.forEach(r=>{if(!r.done&&!r.n&&r.at<=n){r.n=1;ch=1;ping('Reminder',r.title)}});if(ch)commit()}
 // ---- modal form (validated)
