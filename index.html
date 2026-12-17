@@ -422,11 +422,11 @@ function tickTimer(){if(!P.run)return;P.left=Math.max(0,Math.ceil((P.end-Date.no
  const e=$('#tm');if(e)e.textContent=mmss(P.left);const ring=$('.timer-ring');if(ring)ring.style.setProperty('--p',Math.max(0,Math.min(100,Math.round((1-P.left/DUR[P.mode])*100))));document.title=P.run?mmss(P.left)+' · Get-It':'Get-It — Personal Dashboard'}
 setInterval(tickTimer,500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)tickTimer()});
 window.addEventListener('hashchange',()=>{render();scrollTo(0,0)});
-/* Mobile edge-swipe back navigation */
+/* Mobile edge-swipe back navigation (Android + iOS Safari) */
 let backTouch=null;
 document.addEventListener('touchstart',e=>{
  const t=e.changedTouches&&e.changedTouches[0];
- if(!t||t.clientX>24)return;
+ if(!t||t.clientX>36)return;
  backTouch={x:t.clientX,y:t.clientY};
 },{passive:true});
 document.addEventListener('touchend',e=>{
@@ -434,12 +434,13 @@ document.addEventListener('touchend',e=>{
  const t=e.changedTouches&&e.changedTouches[0],start=backTouch;backTouch=null;
  if(!t)return;
  const dx=t.clientX-start.x,dy=Math.abs(t.clientY-start.y);
- if(dx<90||dy>Math.max(60,dx*.65))return;
+ if(dx<75||dy>Math.max(55,dx*.65))return;
  const modal=document.querySelector('.mod');
  if(modal){modal.remove();return}
  if(document.body.classList.contains('open')){document.body.classList.remove('open');return}
  if(location.hash&&location.hash!=='#dashboard')history.back();
 },{passive:true});
+document.addEventListener('touchcancel',()=>{backTouch=null},{passive:true});
 const TIPS=['Plant a small habit today: two minutes counts.','Pick your top three tasks before checking messages.','Take a five-minute break after each focus session.','Write tomorrow’s plan before you log off.','Break big goals into steps you can finish this week.'];
 function clock(){const d=new Date(),m=d.getMonth(),s=['Winter','Spring','Summer','Autumn'][m<2||m===11?0:m<5?1:m<8?2:3];$('#clk').innerHTML=d.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'})+'<br>'+s+'<br>'+d.toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit'});$('#av').textContent=[...(S.set.name.trim()||'🍃')][0].toUpperCase()}
 $('#tip').textContent=TIPS[Math.floor(Date.now()/864e5)%TIPS.length];
