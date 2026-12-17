@@ -199,8 +199,10 @@ body[data-v=dashboard] .top h1,body[data-v=schedule] .top h1{display:none}
 .sub1{margin:0 0 18px;font-size:13px}
 .hero{position:relative;display:block;overflow:hidden;border-radius:24px;padding:18px 20px;min-height:136px;color:#fff;text-decoration:none;background:var(--hero);margin:0 0 24px;box-shadow:var(--sh)}
 .hero.week-banner{padding:18px 20px;isolation:isolate;background:#17151d}
-.week-thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
-.hero.week-banner::after{background:linear-gradient(90deg,rgba(10,12,20,.72),rgba(10,12,20,.12))}
+.week-thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.hero.week-banner .hs{display:none}
+.hero.week-banner::after{z-index:1;background:linear-gradient(90deg,rgba(10,12,20,.76),rgba(10,12,20,.12))}
+.hero.week-banner>:not(.hs):not(.week-thumb){z-index:2}
 .pt.goal-thumb{overflow:hidden;background:#20100f}
 .pt.goal-thumb img{width:100%;height:100%;display:block;object-fit:cover;border-radius:12px}
 
