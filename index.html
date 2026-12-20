@@ -207,10 +207,10 @@ body[data-v=dashboard] .top h1,body[data-v=schedule] .top h1{display:none}
 .pt.goal-thumb img{width:100%;height:100%;object-fit:cover;border-radius:12px;display:block;pointer-events:none;-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
 .pt.goal-thumb .bd{z-index:2}
 .goal-card{overflow:hidden}
-.goal-cover{height:116px;position:relative;overflow:hidden;margin:-1px -1px 14px;border-radius:15px;background:var(--sf)}
-.goal-cover img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
-.goal-cover span{position:absolute;left:12px;bottom:10px;padding:5px 10px;border-radius:99px;background:rgba(16,23,20,.68);color:#fff;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;backdrop-filter:blur(8px)}
-.pt.goal-thumb img{width:100%;height:100%;display:block;object-fit:cover;border-radius:12px}
+.goal-cover{height:132px;position:relative;overflow:hidden;margin:-1px -1px 14px;border-radius:15px;background:#20251f;isolation:isolate}
+.goal-cover img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.82) contrast(1.06);pointer-events:none;-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
+.goal-cover::after{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(12,16,14,.02) 15%,rgba(12,16,14,.58) 100%);pointer-events:none}\n.goal-cover span{z-index:2;position:absolute;left:12px;bottom:10px;padding:5px 10px;border-radius:99px;background:rgba(16,23,20,.68);color:#fff;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;backdrop-filter:blur(8px)}
+.pt.goal-thumb img{width:100%;height:100%;display:block;object-fit:cover;border-radius:12px;filter:saturate(.82) contrast(1.06)}
 
 .hero .hs{position:absolute;inset:0;width:100%;height:100%}.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,30,24,.72),rgba(18,30,24,.05))}
 .hero>:not(.hs){position:relative;z-index:1}.hero.week-banner .week-thumb{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}.hero.week-banner::after{position:absolute;inset:0;z-index:1}.hero.week-banner>:not(.hs):not(.week-thumb){position:relative;z-index:2}.hero small{display:block;opacity:.85;font-size:12px}
@@ -349,22 +349,22 @@ function listHtml(){const R={low:0,medium:1,high:2,urgent:3},q=Q.q.toLowerCase()
  const drag=Q.sort==='manual'&&Q.f==='all'&&!q&&!Q.pri;if(Q.sort==='due')a.sort((x,y)=>(x.due||'9').localeCompare(y.due||'9'));if(Q.sort==='pri')a.sort((x,y)=>R[y.pri]-R[x.pri]);
  return a.length?a.map(t=>taskRow(t,drag)).join(''):empty(S.tasks.length?'No tasks match these filters.':'No tasks yet. Add your first one.')}
 const GOAL_BANNERS={
- study:"https://images.unsplash.com/photo-1455390582262-044c075e7a20?auto=format&fit=crop&w=640&q=85",
- studies:"https://images.unsplash.com/photo-1455390582262-044c075e7a20?auto=format&fit=crop&w=640&q=85",
- accessories:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=640&q=85",
- accessory:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=640&q=85",
- fitness:"https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=640&q=85",
- health:"https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=640&q=85",
- finance:"https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=640&q=85",
- money:"https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=640&q=85",
- travel:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=640&q=85",
- reading:"https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=640&q=85",
- personal:"https://images.unsplash.com/photo-1490730141103-6cac27aaab94?auto=format&fit=crop&w=640&q=85",
- lifestyle:"https://images.unsplash.com/photo-1490730141103-6cac27aaab94?auto=format&fit=crop&w=640&q=85",
- project:"https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=640&q=85",
- work:"https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=640&q=85"
+ study:"https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=1000&q=90",
+ studies:"https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=1000&q=90",
+ accessories:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1000&q=90",
+ accessory:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1000&q=90",
+ fitness:"https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1000&q=90",
+ health:"https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1000&q=90",
+ finance:"https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1000&q=90",
+ money:"https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1000&q=90",
+ travel:"https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1000&q=90",
+ reading:"https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=1000&q=90",
+ personal:"https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1000&q=90",
+ lifestyle:"https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1000&q=90",
+ project:"https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=90",
+ work:"https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=90"
 };
-const GOAL_DEFAULT_BANNER="https://images.unsplash.com/photo-1490730141103-6cac27aaab94?auto=format&fit=crop&w=640&q=85";
+const GOAL_DEFAULT_BANNER="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1000&q=90";
 function goalCategory(g){
  const text=[g.category,g.cat,g.area,g.title].filter(Boolean).join(" ").toLowerCase();
  if(/study|studies|exam|revision|college|learn|course|academic|bds/.test(text))return "study";
