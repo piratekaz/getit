@@ -349,22 +349,22 @@ function listHtml(){const R={low:0,medium:1,high:2,urgent:3},q=Q.q.toLowerCase()
  const drag=Q.sort==='manual'&&Q.f==='all'&&!q&&!Q.pri;if(Q.sort==='due')a.sort((x,y)=>(x.due||'9').localeCompare(y.due||'9'));if(Q.sort==='pri')a.sort((x,y)=>R[y.pri]-R[x.pri]);
  return a.length?a.map(t=>taskRow(t,drag)).join(''):empty(S.tasks.length?'No tasks match these filters.':'No tasks yet. Add your first one.')}
 const GOAL_BANNERS={
- study:"https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=1000&q=90",
- studies:"https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=1000&q=90",
- accessories:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1000&q=90",
- accessory:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1000&q=90",
- fitness:"https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1000&q=90",
- health:"https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1000&q=90",
- finance:"https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1000&q=90",
- money:"https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1000&q=90",
- travel:"https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1000&q=90",
- reading:"https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=1000&q=90",
- personal:"https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1000&q=90",
- lifestyle:"https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1000&q=90",
- project:"https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=90",
- work:"https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=90"
+ study:"assets/study-banner.svg",
+ studies:"assets/study-banner.svg",
+ accessories:"assets/accessories-banner.svg",
+ accessory:"assets/accessories-banner.svg",
+ fitness:"assets/fitness-banner.svg",
+ health:"assets/fitness-banner.svg",
+ finance:"assets/finance-banner.svg",
+ money:"assets/finance-banner.svg",
+ travel:"assets/travel-banner.svg",
+ reading:"assets/reading-banner.svg",
+ personal:"assets/personal-banner.svg",
+ lifestyle:"assets/personal-banner.svg",
+ project:"assets/project-banner.svg",
+ work:"assets/project-banner.svg"
 };
-const GOAL_DEFAULT_BANNER="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1000&q=90";
+const GOAL_DEFAULT_BANNER="assets/personal-banner.svg";
 function goalCategory(g){
  const text=[g.category,g.cat,g.area,g.title].filter(Boolean).join(" ").toLowerCase();
  if(/study|studies|exam|revision|college|learn|course|academic|bds/.test(text))return "study";
