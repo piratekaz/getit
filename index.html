@@ -259,6 +259,61 @@ main{padding-bottom:calc(116px + env(safe-area-inset-bottom,0px))}
 
 /* Reminder rows: keep titles and date labels readable on narrow screens */
 .rem-item{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;gap:10px 12px;padding:16px 18px}.rem-item>.ck{grid-column:1;grid-row:1/3;margin:0}.rem-item>.grow{grid-column:2;min-width:0;width:100%}.rem-item .ttl{white-space:normal;overflow-wrap:break-word;word-break:normal;line-height:1.3}.rem-item .meta{min-width:0}.rem-item .chip{white-space:nowrap;max-width:100%;width:max-content}.rem-item>.acts{grid-column:3;grid-row:1/3;display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:nowrap;white-space:nowrap}.rem-item .acts .btn{white-space:nowrap;min-height:38px}.rem-item .acts .ib{flex:none}@media(max-width:440px){.rem-item{grid-template-columns:26px minmax(0,1fr);align-items:start;padding:16px 14px;gap:8px 10px}.rem-item>.ck{grid-row:1/3;margin-top:2px}.rem-item>.grow{grid-column:2;grid-row:1}.rem-item>.acts{grid-column:2;grid-row:2;justify-content:flex-start;flex-wrap:nowrap;margin-top:3px}.rem-item .meta{margin-top:6px}.rem-item .acts .btn{font-size:13px;padding:5px 10px}}
+
+/* Mobile-only layout hardening: desktop styles remain unchanged. */
+@media (max-width:800px){
+  html,body{width:100%;max-width:100%;overflow-x:hidden}
+  body{min-width:320px;-webkit-text-size-adjust:100%;overscroll-behavior-x:none}
+  .app{width:100%;min-width:0;max-width:100%;overflow-x:clip}
+  main{width:100%;min-width:0;max-width:100%;margin:0;padding:14px 14px calc(124px + env(safe-area-inset-bottom,0px))}
+  #main{width:100%;min-width:0;max-width:100%;overflow-wrap:anywhere}
+  #main>*{min-width:0;max-width:100%}
+  .top{width:100%;min-width:0;grid-template-columns:40px minmax(0,1fr);grid-template-areas:"menu title" "actions actions";gap:10px;padding:14px;margin:0 0 16px;border-radius:18px}
+  .top h1{min-width:0;max-width:100%;font-size:clamp(20px,5.8vw,26px);line-height:1.15;white-space:normal;overflow-wrap:anywhere}
+  .top .sc{max-width:100%;pointer-events:none}
+  .top .add-control{display:flex;min-width:0;width:100%;gap:8px}
+  .top .add-control select{min-width:0;flex:1;height:44px}
+  .top .add-control .btn{min-width:96px;min-height:44px;padding-inline:10px}
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .g2,.wk{grid-template-columns:minmax(0,1fr);gap:12px}
+  .grid,.card,.item,.hero,.pc,.goal-thumb,.goal-cover,.form1{min-width:0;max-width:100%}
+  .card{padding:14px;margin-bottom:12px;border-radius:16px}
+  .hero.week-progress{min-height:138px;border-radius:18px}
+  .week-simple{padding:16px}
+  .week-simple-main{gap:8px;align-items:flex-end}
+  .week-simple h3{font-size:clamp(24px,7vw,30px)}
+  .week-simple-count{font-size:24px}
+  .goal-art{background-size:cover;background-position:center}
+  .bar{left:10px;right:76px;bottom:calc(12px + env(safe-area-inset-bottom,0px));min-height:58px;gap:2px;padding:5px 6px;border-radius:18px}
+  .bar a,.bar button{min-width:0;min-height:46px;padding:5px 2px;font-size:10px;overflow:hidden}
+  .bar .ic{width:20px;height:20px}
+  .fab{right:12px;bottom:calc(13px + env(safe-area-inset-bottom,0px));width:54px;height:54px}
+  .mod{place-items:end center;padding:0; padding-top:env(safe-area-inset-top,0px)}
+  .mod .box{width:100%;max-width:100%;max-height: min(90dvh,900px);border-radius:20px 20px 0 0;padding:20px 16px calc(18px + env(safe-area-inset-bottom,0px));overflow-y:auto}
+  input,select,textarea,button{max-width:100%}
+  input,select,textarea{min-height:42px;font-size:16px}
+  button,.btn,.ib,.ck{touch-action:manipulation}
+  .tabs,.bar2,.acts{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
+  .tabs{flex-wrap:nowrap}
+  .tabs>*{flex:0 0 auto}
+  .bar2{flex-wrap:wrap}
+  .acts{flex-wrap:wrap}
+  table{display:block;width:100%;max-width:100%;overflow-x:auto}
+  pre,code{max-width:100%;overflow-x:auto}
+  img,svg,video,canvas{max-width:100%}
+  .toast{max-width:calc(100vw - 28px);bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:420px){
+  main{padding-left:11px;padding-right:11px}
+  .g4{gap:8px}
+  .card{padding:12px}
+  .top{padding:12px;gap:9px}
+  .top h1{font-size:21px}
+  .week-simple{padding:14px}
+  .week-simple p{font-size:11px}
+  .bar{left:8px;right:70px}
+  .fab{width:50px;height:50px;right:10px}
+}
 </style></head><body>
 <div class="app"><aside id="side"><a class="brand" href="#dashboard" aria-label="Get-It dashboard"><span class="brand-mark"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5a15 15 0 1 0 14.2 19.8h-8.1A7.2 7.2 0 1 1 20 12.8c2 0 3.8.8 5.1 2.1l-5.6 5.6h13.2V7.3l-4.1 4.1A14.9 14.9 0 0 0 20 5Z" fill="currentColor"/><path d="m15.5 20.5 3.1 3.1 6.7-7" fill="none" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="brand-type"><b>Get-It</b><small>MAKE TODAY COUNT</small></span></a><nav id="nav"></nav><div class="tip"><b>Daily tip</b><span id="tip"></span></div></aside><div class="scrim" data-a="menu"></div>
 <main><header class="top"><svg class="sc" viewBox="0 0 800 120" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><path d="M0 92Q150 58 300 88T600 78T800 90V120H0Z" class="a"/><path d="M0 108Q200 84 400 104T800 99V120H0Z" class="b"/><g class="p"><path d="M520 100l16-62 16 62z"/><path d="M560 102l14-52 14 52z"/><path d="M600 98l18-74 18 74z"/><path d="M640 102l13-48 13 48z"/></g><g class="q"><path d="M540 104l12-40 12 40z"/><path d="M620 104l11-38 11 38z"/></g><path d="M700 104l36-52 36 52z" class="t"/><path d="M726 104l10-26 10 26z" class="u"/></svg><button class="ib mb" data-a="menu" aria-label="Menu">☰</button><span class="note">Small steps<br>Big results</span><h1 id="h"></h1><div class="add-control"><select id="add-kind" aria-label="Choose what to add"><option value="task">Task</option><option value="event">Event</option><option value="reminder">Reminder</option><option value="habit">Habit</option><option value="goal">Goal</option><option value="note">Note</option></select><button class="btn pri" id="add-button" data-a="quickadd"><span id="add-icon"></span><span id="add-label">Add task</span></button></div><div class="chip2" id="clk"></div><a class="bell" id="bell" href="#reminders" aria-label="Reminders"></a><button class="av" id="av" type="button" data-a="profileSettings" aria-label="Open settings" title="Settings"></button></header><div id="main"></div></main>
