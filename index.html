@@ -350,22 +350,22 @@ function listHtml(){const R={low:0,medium:1,high:2,urgent:3},q=Q.q.toLowerCase()
  const drag=Q.sort==='manual'&&Q.f==='all'&&!q&&!Q.pri;if(Q.sort==='due')a.sort((x,y)=>(x.due||'9').localeCompare(y.due||'9'));if(Q.sort==='pri')a.sort((x,y)=>R[y.pri]-R[x.pri]);
  return a.length?a.map(t=>taskRow(t,drag)).join(''):empty(S.tasks.length?'No tasks match these filters.':'No tasks yet. Add your first one.')}
 const GOAL_BANNERS={
- study:"assets/study-banner.svg",
- studies:"assets/study-banner.svg",
- accessories:"assets/accessories-banner.svg",
- accessory:"assets/accessories-banner.svg",
- fitness:"assets/fitness-banner.svg",
- health:"assets/fitness-banner.svg",
- finance:"assets/finance-banner.svg",
- money:"assets/finance-banner.svg",
- travel:"assets/travel-banner.svg",
- reading:"assets/reading-banner.svg",
- personal:"assets/personal-banner.svg",
- lifestyle:"assets/personal-banner.svg",
- project:"assets/project-banner.svg",
- work:"assets/project-banner.svg"
+ study:"/assets/study-banner.svg",
+ studies:"/assets/study-banner.svg",
+ accessories:"/assets/accessories-banner.svg",
+ accessory:"/assets/accessories-banner.svg",
+ fitness:"/assets/fitness-banner.svg",
+ health:"/assets/fitness-banner.svg",
+ finance:"/assets/finance-banner.svg",
+ money:"/assets/finance-banner.svg",
+ travel:"/assets/travel-banner.svg",
+ reading:"/assets/reading-banner.svg",
+ personal:"/assets/personal-banner.svg",
+ lifestyle:"/assets/personal-banner.svg",
+ project:"/assets/project-banner.svg",
+ work:"/assets/project-banner.svg"
 };
-const GOAL_DEFAULT_BANNER="assets/personal-banner.svg";
+const GOAL_DEFAULT_BANNER="/assets/personal-banner.svg";
 function goalCategory(g){
  const text=[g.category,g.cat,g.area,g.title].filter(Boolean).join(" ").toLowerCase();
  if(/study|studies|exam|revision|college|learn|course|academic|bds/.test(text))return "study";
