@@ -396,6 +396,50 @@ main{padding-bottom:calc(116px + env(safe-area-inset-bottom,0px))}
   .fab{right:12px;bottom:calc(102px + env(safe-area-inset-bottom,0px))}
 }
 
+
+/* Minimal monochrome homebar: dark capsule with a sliding white active disc. */
+@media(max-width:800px){
+  .bar{
+    width:min(calc(100vw - 44px),470px);height:82px;min-height:82px;
+    left:50%;right:auto;transform:translateX(-50%);
+    bottom:calc(18px + env(safe-area-inset-bottom,0px));
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;
+    padding:7px;border:0;border-radius:999px;
+    background:#191919;color:#fff;
+    box-shadow:0 12px 30px rgba(0,0,0,.2);
+    -webkit-backdrop-filter:none;backdrop-filter:none;
+  }
+  .bar a,.bar button{
+    position:relative;isolation:isolate;display:grid;place-items:center;
+    width:100%;height:68px;min-height:68px;margin:0;padding:0;
+    border:0;border-radius:999px;background:transparent;color:#f7f7f7;
+    text-decoration:none;transition:color .2s ease,transform .2s ease;
+  }
+  .bar a::before{
+    content:"";position:absolute;z-index:-1;width:calc(100% - 2px);height:calc(100% - 2px);
+    border-radius:50%;background:#fff;transform:scale(.72);opacity:0;
+    transition:transform .22s cubic-bezier(.2,.8,.2,1),opacity .18s ease;
+  }
+  .bar a.on{background:transparent;color:#171717;box-shadow:none}
+  .bar a.on::before{opacity:1;transform:scale(1)}
+  .bar a .ic,.bar button .ic{
+    width:31px;height:31px;margin:0;stroke-width:2.05;
+    position:relative;z-index:1;
+  }
+  .bar .nav-label{display:none}
+  .bar a:active{transform:scale(.94)}
+  .bar a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+  .fab{right:18px;bottom:calc(116px + env(safe-area-inset-bottom,0px));width:50px;height:50px}
+  main{padding-bottom:calc(126px + env(safe-area-inset-bottom,0px))}
+  .toast{bottom:calc(112px + env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:380px){
+  .bar{width:calc(100vw - 32px);height:74px;min-height:74px;bottom:calc(14px + env(safe-area-inset-bottom,0px));padding:6px}
+  .bar a,.bar button{height:62px;min-height:62px}
+  .bar a .ic,.bar button .ic{width:28px;height:28px}
+  .fab{right:14px;bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+}
+
 </style></head><body>
 <div class="app"><aside id="side"><a class="brand" href="#dashboard" aria-label="Get-It dashboard"><span class="brand-mark"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5a15 15 0 1 0 14.2 19.8h-8.1A7.2 7.2 0 1 1 20 12.8c2 0 3.8.8 5.1 2.1l-5.6 5.6h13.2V7.3l-4.1 4.1A14.9 14.9 0 0 0 20 5Z" fill="currentColor"/><path d="m15.5 20.5 3.1 3.1 6.7-7" fill="none" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="brand-type"><b>Get-It</b><small>MAKE TODAY COUNT</small></span></a><nav id="nav"></nav><div class="tip"><b>Daily tip</b><span id="tip"></span></div></aside><div class="scrim" data-a="menu"></div>
 <main><header class="top"><svg class="sc" viewBox="0 0 800 120" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><path d="M0 92Q150 58 300 88T600 78T800 90V120H0Z" class="a"/><path d="M0 108Q200 84 400 104T800 99V120H0Z" class="b"/><g class="p"><path d="M520 100l16-62 16 62z"/><path d="M560 102l14-52 14 52z"/><path d="M600 98l18-74 18 74z"/><path d="M640 102l13-48 13 48z"/></g><g class="q"><path d="M540 104l12-40 12 40z"/><path d="M620 104l11-38 11 38z"/></g><path d="M700 104l36-52 36 52z" class="t"/><path d="M726 104l10-26 10 26z" class="u"/></svg><button class="ib mb" data-a="menu" aria-label="Menu">☰</button><span class="note">Small steps<br>Big results</span><h1 id="h"></h1><div class="add-control"><select id="add-kind" aria-label="Choose what to add"><option value="task">Task</option><option value="event">Event</option><option value="reminder">Reminder</option><option value="habit">Habit</option><option value="goal">Goal</option><option value="note">Note</option></select><button class="btn pri" id="add-button" data-a="quickadd"><span id="add-icon"></span><span id="add-label">Add task</span></button></div><div class="chip2" id="clk"></div><a class="bell" id="bell" href="#reminders" aria-label="Reminders"></a><button class="av" id="av" type="button" data-a="profileSettings" aria-label="Open settings" title="Settings"></button></header><div id="main"></div></main>
@@ -546,7 +590,7 @@ function render(){const v=VIEWS[location.hash.slice(1)]?location.hash.slice(1):'
  const navSection=({today:'tasks',upcoming:'tasks',schedule:'calendar',reminders:'tasks',habits:'goals',notes:'goals',focus:'goals'})[v]||v;document.querySelectorAll('[data-nav]').forEach(a=>{const active=a.getAttribute('href')==='#'+navSection;a.classList.toggle('on',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});document.body.classList.remove('open');clock();
  try{$('#main').innerHTML=icons(VIEWS[v]());$('#main').classList.remove('page-enter')}catch(e){console.error(e);$('#main').innerHTML=empty('Something went wrong showing this page. Check your data or reload.')}updateAddControl()}
 $('#nav').innerHTML=NAV.map(n=>`<a href="#${n[0]}" data-nav>${ic(n[2])} ${n[1]}</a>`).join('');
-$('#bar').innerHTML=[['dashboard','home','Home'],['tasks','check-circle','Tasks'],['calendar','calendar','Calendar'],['goals','target','Goals']].map(([h,i,l])=>`<a href="#${h}" data-nav aria-label="${l}" title="${l}">${ic(i,30)}</a>`).join('');
+$('#bar').innerHTML=[['dashboard','home','Home'],['tasks','check-circle','Tasks'],['notes','file-text','Notes'],['goals','store','Goals']].map(([h,i,l])=>`<a href="#${h}" data-nav aria-label="${l}" title="${l}">${ic(i,30)}</a>`).join('');
 $('#fab').innerHTML=ic('plus',26);$('#bell').innerHTML=ic('bell',21);
 // ---- actions
 const A={profileSettings:()=>{location.hash='#settings';},tview:taskView,menu:()=>document.body.classList.toggle('open'),sday:id=>{C.d=id;render()},swk:(id,b)=>{C.d=addDays(C.d,7*+b.dataset.d);render()},stoday:()=>{C.d=today();render()},quickadd:quickAdd,newquote:()=>loadQuote(true),tnew:()=>taskForm(),tedit:taskForm,rnew:()=>remForm(),redit:remForm,enew:()=>evForm(),eedit:evForm,hnew:()=>habForm(),hedit:habForm,gnew:()=>goalForm(),gedit:goalForm,nedit:noteForm,
