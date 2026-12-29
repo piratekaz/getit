@@ -611,6 +611,85 @@ aside a.on{box-shadow:0 5px 14px -10px var(--ab)}
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}
 }
 
+
+
+/* ===== Final layout, spacing and icon consistency pass ===== */
+:root{
+  --layout-gutter:clamp(14px,3.2vw,36px);
+  --section-gap:20px;
+  --card-pad:clamp(15px,2vw,22px);
+}
+main{padding-left:var(--layout-gutter);padding-right:var(--layout-gutter)}
+#main{width:100%;min-width:0}
+#main>.grid,#main>.g2,#main>.g4{width:100%;min-width:0}
+#main>.grid{gap:var(--section-gap)}
+#main>.g2{gap:var(--section-gap);margin-top:var(--section-gap)}
+#main>.card,#main>.grid>.card,#main>.g2>.card{min-width:0}
+.card{padding:var(--card-pad);margin-bottom:var(--section-gap)}
+.card>.row{min-width:0;gap:12px}
+.card h3{margin-bottom:14px}
+#main>h2{margin:2px 0 14px}
+#main>h3{margin:24px 0 12px}
+.bar2{gap:10px 12px}
+.bar2>*{min-width:0}
+.item{align-items:center;gap:12px;padding:13px 15px}
+.item .grow{min-width:0}
+.item .acts{flex:none;gap:4px}
+.meta{align-items:center}
+.btn,.ib,.ck,.tabs button,.bar a,.bar button{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn{white-space:normal}
+.ib{padding:8px;border-radius:12px}
+.ck{display:grid;place-items:center;padding:0}
+.ic,svg.ic{
+  display:inline-block;flex:0 0 auto;
+  width:20px;height:20px;vertical-align:middle;
+  stroke-width:1.9;overflow:visible;
+}
+.btn .ic{width:18px;height:18px;margin:0}
+.ib .ic{width:20px;height:20px;margin:0}
+.ck .ic{width:14px;height:14px}
+.brand-mark .ic,.brand-mark svg{width:27px;height:27px}
+aside a{gap:12px;padding:10px 14px}
+aside a .ic{width:19px;height:19px}
+.bar .nav-icon{display:grid;place-items:center;line-height:0}
+.bar .nav-icon .ic{width:21px;height:21px}
+.bar a,.bar button{gap:5px}
+.bar .nav-text{line-height:1.2}
+.top{gap:14px}
+.top .add-control{gap:10px}
+.top .add-control .btn{gap:7px}
+.top .bell,.top .av{flex:none}
+.srch .ic{width:18px;height:18px}
+.tabs button{gap:6px}
+.mo,.wk,.hg{min-width:0}
+.day{overflow:hidden}
+.day>button{min-height:28px}
+.goal-card .row,.goal-card .meta{min-width:0}
+.goal-card .ttl{min-width:0;overflow-wrap:anywhere}
+.mod .box{gap:16px}
+.mod .box>.row{gap:9px;flex-wrap:wrap}
+button:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:800px){
+  main{padding-left:14px;padding-right:14px}
+  #main>.grid,#main>.g2,#main>.g4{gap:12px}
+  #main>.g2{margin-top:12px}
+  .card{padding:16px;margin-bottom:12px}
+  .item{padding:12px 10px;gap:9px}
+  .item .acts{gap:1px}
+  .ib{min-width:42px;min-height:42px}
+  .top{gap:10px}
+  .bar .nav-icon .ic{width:20px;height:20px}
+}
+@media(max-width:420px){
+  main{padding-left:12px;padding-right:12px}
+  .card{padding:14px}
+  .item{align-items:flex-start}
+  .item .acts{align-self:center}
+  .ib{min-width:40px;min-height:40px;padding:7px}
+  .bar2{gap:8px}
+  .btn{gap:6px}
+}
+
 </style></head><body>
 <section class="intro-screen" id="intro-screen" hidden aria-labelledby="intro-title">
  <form class="intro-panel" id="intro-form">
