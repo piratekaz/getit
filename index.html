@@ -694,6 +694,80 @@ button:disabled{opacity:.55;cursor:not-allowed}
 /* Floating quick-add button removed; let mobile navigation use the full row. */
 .fab{display:none!important}
 @media(max-width:800px){.bar{right:12px!important}}
+
+
+/* ===== Modern calendar redesign ===== */
+.calendar-toolbar{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin:0 0 16px;flex-wrap:wrap}
+.calendar-heading{min-width:180px;flex:1}
+.calendar-kicker{font-size:10px;font-weight:800;letter-spacing:.16em;color:var(--mut);margin-bottom:5px}
+.calendar-heading>b{display:block;font-size:clamp(23px,3vw,30px);letter-spacing:-.045em;line-height:1.15}
+.calendar-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.calendar-actions .btn{min-height:40px;border-radius:12px;padding:8px 12px}
+.calendar-nav{width:40px;padding:0!important;font-size:21px}
+.calendar-views{display:flex;gap:3px;padding:3px;border:1px solid var(--ln);background:var(--s2);border-radius:13px}
+.calendar-views .btn{min-height:34px;border:0;background:transparent;box-shadow:none;text-transform:capitalize}
+.calendar-views .btn.pri{background:var(--pri);color:var(--onpri)}
+.calendar-today{background:var(--sf)}
+.calendar-add{white-space:nowrap}
+.calendar-card{padding:clamp(12px,2vw,20px);overflow:hidden}
+.mo{gap:7px}
+.mo>b{padding:7px 2px 10px;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.day{position:relative;min-width:0;min-height:112px;padding:7px;border-radius:13px;border:1px solid var(--ln);background:var(--sf);transition:border-color .16s,background .16s,transform .16s}
+.day:hover{border-color:color-mix(in srgb,var(--pri) 42%,var(--ln));background:var(--s2)}
+.day.out{opacity:.48;background:var(--s2)}
+.day.now{border:1.5px solid var(--pri);background:color-mix(in srgb,var(--sage) 48%,var(--sf))}
+.day.selected{box-shadow:inset 0 0 0 1px var(--pri)}
+.day>button{display:grid;place-items:center;width:29px;height:29px;min-height:29px;padding:0;border-radius:9px;font-size:12px;color:var(--ink)}
+.day.now>button{background:var(--pri);color:var(--onpri)}
+.day>span.chip{float:none!important;position:absolute;top:10px;right:8px;font-size:10px;padding:2px 6px}
+.cal{padding:5px 7px;margin:5px 0 0;border-left:0;border-radius:7px;font-size:10px;line-height:1.35;font-weight:650;white-space:normal;overflow-wrap:anywhere;text-overflow:clip;background:var(--acs);color:var(--ink);text-align:left}
+.cal b{font-size:9px;font-weight:800;opacity:.8;margin-right:2px}
+.cal.task{background:#e8edf9;color:#405b9b}
+.cal.rem{background:#fff0d8;color:#8b5b13}
+.cal.ev{background:#e3f1e8;color:#326b4b}
+:root[data-theme=dark] .cal.task{background:#293650;color:#c4d5ff}
+:root[data-theme=dark] .cal.rem{background:#493820;color:#ffdaa0}
+:root[data-theme=dark] .cal.ev{background:#244333;color:#bce9ca}
+.day .mut{display:block;font-size:10px;margin:4px 2px}
+.wk{gap:8px}
+.wk .col{padding:10px;border:1px solid var(--ln);border-radius:14px;background:var(--sf);min-width:0}
+.dh{display:flex;align-items:center;min-height:34px;padding:5px 8px;margin-bottom:8px;border-radius:9px;background:var(--s2);color:var(--ink);font-size:12px}
+.calendar-card>.empty{padding:42px 16px}
+@media(max-width:800px){
+ .calendar-toolbar{align-items:stretch;gap:10px}
+ .calendar-heading{min-width:100%;flex:none}
+ .calendar-actions{width:100%;gap:6px}
+ .calendar-actions .btn{min-height:40px}
+ .calendar-views{margin-left:auto}
+ .calendar-card{padding:9px}
+ .mo{gap:4px}
+ .mo>b{font-size:9px;padding:5px 0 7px;letter-spacing:0}
+ .day{min-height:86px;padding:4px;border-radius:9px}
+ .day>button{width:26px;height:26px;min-height:26px;font-size:11px}
+ .day>span.chip{top:7px;right:4px;font-size:9px;padding:1px 4px}
+ .cal{padding:4px 5px;margin-top:4px;font-size:9px;line-height:1.25}
+ .cal b{font-size:8px}
+ .day .mut{font-size:9px}
+ .wk{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:420px){
+ .calendar-actions{gap:5px}
+ .calendar-nav{width:34px}
+ .calendar-actions .btn{padding:7px 9px;font-size:12px}
+ .calendar-views{gap:1px;padding:2px}
+ .calendar-views .btn{padding:6px 8px}
+ .calendar-add{margin-left:auto}
+ .mo{gap:3px}
+ .day{min-height:72px;padding:3px}
+ .day>button{width:23px;height:23px;min-height:23px}
+ .cal{font-size:8px;padding:3px 4px}
+ .day>span.chip{font-size:8px;top:5px;right:3px}
+}
+@media(prefers-color-scheme:dark){
+ :root:not([data-theme=light]) .cal.task{background:#293650;color:#c4d5ff}
+ :root:not([data-theme=light]) .cal.rem{background:#493820;color:#ffdaa0}
+ :root:not([data-theme=light]) .cal.ev{background:#244333;color:#bce9ca}
+}
 </style></head><body>
 <section class="intro-screen" id="intro-screen" hidden aria-labelledby="intro-title">
  <form class="intro-panel" id="intro-form">
@@ -856,8 +930,8 @@ upcoming(){let h='';for(let i=1;i<=30;i++){const k=addDays(today(),i),it=itemsOn
 calendar(){const d=D(C.d);let body,ttl;
  if(C.m==='day'){ttl=d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});const it=itemsOn(C.d);body=it.length?it.map(calChip).join(''):empty('Nothing on this day.')}
  else if(C.m==='week'){const s=weekStart(C.d);ttl='Week of '+fmtD(s);body='<div class="wk">'+[...Array(7)].map((_,i)=>{const k=addDays(s,i);return `<div class="col"><button class="dh" data-a="cday" data-id="${k}">${D(k).toLocaleDateString(undefined,{weekday:'short',day:'numeric'})}</button>${itemsOn(k).map(calChip).join('')}</div>`}).join('')+'</div>'}
- else{ttl=d.toLocaleDateString(undefined,{month:'long',year:'numeric'});const f=new Date(d.getFullYear(),d.getMonth(),1),s=addDays(dk(f),-((f.getDay()+6)%7));body='<div class="mo">'+'MTWTFSS'.split('').map(x=>`<b>${x}</b>`).join('')+[...Array(42)].map((_,i)=>{const k=addDays(s,i),it=itemsOn(k);return `<div class="day${k===today()?' now':''}${k.slice(0,7)!==C.d.slice(0,7)?' out':''}"><button data-a="cday" data-id="${k}">${+k.slice(8)}</button>${it.length?`<span class="chip" style="float:right">${it.length}</span>`:''}${it.slice(0,2).map(calChip).join('')}${it.length>2?`<small class="mut">+${it.length-2} more</small>`:''}</div>`}).join('')+'</div>'}
- return `<div class="bar2"><button class="btn" data-a="cnav" data-d="-1" aria-label="Previous">‹</button><button class="btn" data-a="cnav" data-d="1" aria-label="Next">›</button><button class="btn" data-a="ctoday">Today</button><b class="grow">${ttl}</b>${['day','week','month'].map(m=>`<button class="btn${C.m===m?' pri':''}" data-a="cmode" data-id="${m}">${m}</button>`).join('')}<button class="btn" data-a="enew">＋ Event</button></div><div class="card">${body}</div>`},
+ else{ttl=d.toLocaleDateString(undefined,{month:'long',year:'numeric'});const f=new Date(d.getFullYear(),d.getMonth(),1),s=addDays(dk(f),-((f.getDay()+6)%7));body='<div class="mo">' + ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>`<b>${x}</b>`).join('') + [...Array(42)].map((_,i)=>{const k=addDays(s,i),it=itemsOn(k);return `<div class="day${k===today()?' now':''}${k===C.d?' selected':''}${k.slice(0,7)!==C.d.slice(0,7)?' out':''}"><button data-a="cday" data-id="${k}">${+k.slice(8)}</button>${it.length?`<span class="chip" style="float:right">${it.length}</span>`:''}${it.slice(0,2).map(calChip).join('')}${it.length>2?`<small class="mut">+${it.length-2} more</small>`:''}</div>`}).join('')+'</div>'}
+ return `<div class="calendar-toolbar"><div class="calendar-heading"><div class="calendar-kicker">YOUR SCHEDULE</div><b class="grow">${ttl}</b></div><div class="calendar-actions"><button class="btn calendar-nav" data-a="cnav" data-d="-1" aria-label="Previous period">‹</button><button class="btn calendar-nav" data-a="cnav" data-d="1" aria-label="Next period">›</button><button class="btn calendar-today" data-a="ctoday">Today</button><div class="calendar-views">${['day','week','month'].map(m=>`<button class="btn${C.m===m?' pri':''}" data-a="cmode" data-id="${m}">${m}</button>`).join('')}</div><button class="btn pri calendar-add" data-a="enew">${ic('plus')} Event</button></div></div><div class="card calendar-card">${body}</div>`},
 reminders(){const n=ldt(new Date()),R=[...S.rem].sort((a,b)=>a.at.localeCompare(b.at));
  const row=r=>`<div class="item rem-item${r.done?' done':''}"><button class="ck${r.done?' on':''}" data-a="rdone" data-id="${r.id}" aria-label="Dismiss">✓</button><div class="grow"><div class="ttl">${esc(r.title)}</div><div class="meta">${chip(!r.done&&r.at<n?'red':'',(!r.done&&r.at<n?'Overdue ':'')+fmtT(r.at))}${r.rep&&r.rep!=='none'?chip('',r.rep==='custom'?`every ${r.every} days`:r.rep):''}</div></div><div class="acts">${r.done?'':`<button class="btn sm" data-a="rsnz" data-id="${r.id}">Snooze 10 min</button>`}<button class="ib" data-a="redit" data-id="${r.id}" aria-label="Edit">✎</button><button class="ib" data-a="del" data-k="rem" data-id="${r.id}" data-sure aria-label="Delete">✕</button></div></div>`;
  const sec=(t,l)=>l.length?`<h3>${t}</h3><div class="card list">${l.map(row).join('')}</div>`:'';
