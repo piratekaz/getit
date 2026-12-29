@@ -768,6 +768,78 @@ button:disabled{opacity:.55;cursor:not-allowed}
  :root:not([data-theme=light]) .cal.rem{background:#493820;color:#ffdaa0}
  :root:not([data-theme=light]) .cal.ev{background:#244333;color:#bce9ca}
 }
+
+
+/* ===== Tasks page: modern overview, filters and task cards ===== */
+.task-overview{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:22px 24px;margin:0 0 18px;border:1px solid var(--ln);border-radius:22px;background:linear-gradient(115deg,var(--sage),var(--sf) 78%);box-shadow:var(--sh)}
+.task-overview-copy{min-width:0}
+.task-eyebrow{font-size:10px;font-weight:800;letter-spacing:.16em;color:var(--mut)}
+.task-overview h2{margin:5px 0 4px;font-size:clamp(23px,3vw,31px);letter-spacing:-.045em;line-height:1.12}
+.task-overview p{margin:0;color:var(--mut);font-size:13px}
+.task-overview-stats{display:flex;gap:8px;flex:none}
+.task-overview-stats>div{display:grid;gap:2px;min-width:66px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--ln) 75%,transparent);border-radius:14px;background:color-mix(in srgb,var(--sf) 84%,transparent);text-align:center}
+.task-overview-stats b{font-size:22px;line-height:1.1;letter-spacing:-.04em}
+.task-overview-stats span{font-size:10px;font-weight:700;color:var(--mut)}
+.task-tools{display:grid;grid-template-columns:minmax(180px,1fr) minmax(130px,170px) minmax(130px,170px);gap:9px;margin:0 0 12px}
+.task-tools .srch{min-width:0}
+.task-tools input,.task-tools select{min-height:44px;border-radius:13px}
+.task-filters{display:flex;gap:6px;overflow-x:auto;padding:2px 1px 10px;margin-bottom:6px;scrollbar-width:none}
+.task-filters::-webkit-scrollbar{display:none}
+.task-filter{display:inline-flex;align-items:center;gap:7px;flex:none;min-height:36px;padding:7px 11px;border:1px solid var(--ln);border-radius:11px;background:var(--sf);color:var(--mut);font-size:12px;font-weight:700;text-transform:capitalize;cursor:pointer}
+.task-filter span{display:grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:7px;background:var(--s2);font-size:10px}
+.task-filter.on{border-color:color-mix(in srgb,var(--pri) 35%,var(--ln));background:var(--acs);color:var(--pri)}
+.task-filter.on span{background:var(--pri);color:var(--onpri)}
+.task-list-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 2px 9px}
+.task-list-heading b{font-size:15px;letter-spacing:-.02em}
+.task-list-heading span{font-size:11px;color:var(--mut);font-weight:700;text-transform:capitalize}
+.task-list{overflow:hidden;border-radius:18px}
+.task-list .item{padding:15px 16px;gap:13px;transition:background .16s ease,border-color .16s ease}
+.task-list .item:hover{background:var(--s2)}
+.task-list .item.done{opacity:.72}
+.task-list .ttl{font-size:14px;line-height:1.4}
+.task-list .mut.sm{margin-top:4px;line-height:1.45}
+.task-list .meta{gap:6px;margin-top:8px}
+.task-list .chip{padding:3px 9px;font-size:10px;letter-spacing:.01em}
+.task-list .chip.p-low{background:#e8f0e8;color:#47704d}
+.task-list .chip.p-medium{background:#e8edf9;color:#405b9b}
+.task-list .chip.p-high{background:#fff0d8;color:#946018}
+.task-list .chip.p-urgent,.task-list .chip.red{background:#fbe7e5;color:#ad443c}
+:root[data-theme=dark] .task-list .chip.p-low{background:#263d2d;color:#b9e2c0}
+:root[data-theme=dark] .task-list .chip.p-medium{background:#293650;color:#c4d5ff}
+:root[data-theme=dark] .task-list .chip.p-high{background:#493820;color:#ffdaa0}
+:root[data-theme=dark] .task-list .chip.p-urgent,:root[data-theme=dark] .task-list .chip.red{background:#492c2a;color:#ffb9b0}
+.task-list .acts{gap:3px}
+.task-list .ib{border-radius:10px}
+.task-list .ck{margin-top:2px}
+.task-list .subs{padding:8px 10px;margin-top:9px;border-radius:11px;background:var(--s2)}
+.task-list .sub{padding:3px 0;font-size:12px}
+@media(prefers-color-scheme:dark){
+ :root:not([data-theme=light]) .task-list .chip.p-low{background:#263d2d;color:#b9e2c0}
+ :root:not([data-theme=light]) .task-list .chip.p-medium{background:#293650;color:#c4d5ff}
+ :root:not([data-theme=light]) .task-list .chip.p-high{background:#493820;color:#ffdaa0}
+ :root:not([data-theme=light]) .task-list .chip.p-urgent,:root:not([data-theme=light]) .task-list .chip.red{background:#492c2a;color:#ffb9b0}
+}
+@media(max-width:800px){
+ .task-overview{align-items:stretch;flex-direction:column;gap:14px;padding:18px;border-radius:18px}
+ .task-overview-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .task-overview-stats>div{min-width:0;padding:9px 6px}
+ .task-tools{grid-template-columns:1fr 1fr;gap:8px}
+ .task-tools .srch{grid-column:1/-1}
+ .task-list .item{padding:13px 11px;gap:9px}
+ .task-list .acts{gap:0}
+}
+@media(max-width:420px){
+ .task-overview{padding:15px}
+ .task-overview h2{font-size:23px}
+ .task-overview-stats>div{padding:8px 4px}
+ .task-overview-stats b{font-size:19px}
+ .task-overview-stats span{font-size:9px}
+ .task-tools{grid-template-columns:1fr 1fr}
+ .task-filter{padding:6px 9px;font-size:11px}
+ .task-list .item{align-items:flex-start}
+ .task-list .acts{align-self:center}
+ .task-list .ib{min-width:36px;min-height:36px;padding:6px}
+}
 </style></head><body>
 <section class="intro-screen" id="intro-screen" hidden aria-labelledby="intro-title">
  <form class="intro-panel" id="intro-form">
@@ -923,7 +995,8 @@ schedule(){const n=today(),ws=weekStart(C.d),d=D(C.d),it=itemsOn(C.d),now=ldt(ne
  const rows=it.length?it.map((x,i)=>`<div class="tr"><span class="tt">${tm(x)}</span><button class="ev2${i===nx?' nx':''}${x.done?' dn':''}" data-a="${{task:'tview',rem:'redit',ev:'eedit'}[x.ty]}" data-id="${x.id}"><span class="ib2">${ic({task:'tasks',rem:'reminders',ev:'calendar'}[x.ty],18)}</span><span class="grow"><b>${esc(x.t)}</b><small>${kind[x.ty]}</small></span>${ic('right',16)}</button></div>`).join(''):empty('Nothing planned for this day. Tap + to add an event.');
  return `<h2 style="margin:4px 0 2px">Schedule</h2><p class="mut" style="margin:0">Plan today. Build tomorrow.</p><div class="sm2"><b>${d.toLocaleDateString(undefined,{month:'long',year:'numeric'})}</b><button class="ib" data-a="swk" data-d="-1" aria-label="Previous week">‹</button><button class="ib" data-a="swk" data-d="1" aria-label="Next week">›</button><button class="btn sm" data-a="stoday">Today</button></div><div class="wstrip">${strip}</div>${rows}`},
 tasks(){
- return `<div class="bar2"><label class="srch">${ic('search')}<input id="q" type="search" placeholder="Search tasks" value="${esc(Q.q)}" aria-label="Search tasks"></label><select data-f="pri" aria-label="Priority"><option value="">All priorities</option>${opts(PRI,Q.pri)}</select><select data-f="sort" aria-label="Sort">${opts([['manual','Manual order'],['due','By deadline'],['pri','By priority']],Q.sort)}</select></div><div class="tabs">${['all','pending','overdue','upcoming','completed'].map(f=>`<button class="${Q.f===f?'on':''}" data-a="tf" data-id="${f}">${f}</button>`).join('')}</div><div class="card list" id="list">${listHtml()}</div>`},
+ const total=S.tasks.length,done=S.tasks.filter(t=>t.done).length,active=total-done,late=S.tasks.filter(t=>!t.done&&status(t)==='overdue').length;
+ return `<section class="task-overview"><div class="task-overview-copy"><span class="task-eyebrow">STAY ON TRACK</span><h2>Your tasks, in focus.</h2><p>Keep priorities clear and make steady progress.</p></div><div class="task-overview-stats"><div><b>${active}</b><span>Active</span></div><div><b>${done}</b><span>Completed</span></div><div><b>${late}</b><span>Overdue</span></div></div></section><div class="task-tools"><label class="srch">${ic('search')}<input id="q" type="search" placeholder="Search your tasks" value="${esc(Q.q)}" aria-label="Search tasks"></label><select data-f="pri" aria-label="Filter by priority"><option value="">All priorities</option>${opts(PRI,Q.pri)}</select><select data-f="sort" aria-label="Sort tasks">${opts([['manual','Manual order'],['due','By deadline'],['pri','By priority']],Q.sort)}</select></div><div class="task-filters">${['all','pending','overdue','upcoming','completed'].map(f=>`<button class="task-filter${Q.f===f?' on':''}" data-a="tf" data-id="${f}">${f}<span>${f==='all'?total:f==='pending'?active:f==='overdue'?late:f==='completed'?done:S.tasks.filter(t=>!t.done&&status(t)==='upcoming').length}</span></button>`).join('')}</div><div class="task-list-heading"><b>Task list</b><span>${Q.f==='all'?'All your tasks':Q.f[0].toUpperCase()+Q.f.slice(1)}</span></div><div class="card list task-list" id="list">${listHtml()}</div>`},
 today(){const n=today(),T=S.tasks.filter(t=>t.due===n||(!t.done&&t.due&&t.due<n)),O=itemsOn(n).filter(x=>x.ty!=='task');
  return `<h3>Tasks</h3><div class="card list">${T.length?T.map(t=>taskRow(t,0)).join(''):empty('No tasks due today.')}</div><h3>Events and reminders</h3><div class="card">${O.length?O.map(calChip).join(''):'<p class="mut">None today.</p>'}</div>`},
 upcoming(){let h='';for(let i=1;i<=30;i++){const k=addDays(today(),i),it=itemsOn(k);if(it.length)h+=`<h3>${D(k).toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'})}</h3><div class="card">${it.map(calChip).join('')}</div>`}return h||empty('Nothing scheduled in the next 30 days.')},
