@@ -840,6 +840,48 @@ button:disabled{opacity:.55;cursor:not-allowed}
  .task-list .acts{align-self:center}
  .task-list .ib{min-width:36px;min-height:36px;padding:6px}
 }
+/* Schedule refresh: clearer hierarchy, daily indicators and timeline spacing. */
+.schedule-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:4px 0 18px}
+.schedule-head h2{font-size:30px;line-height:1.1;margin:5px 0 4px}
+.schedule-kicker{font-size:10px;font-weight:800;letter-spacing:.15em;color:var(--mut)}
+.schedule-head .btn{flex:none}
+.schedule-datebar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px}
+.schedule-datebar>b{font-size:15px;font-weight:700}
+.schedule-datebar .row{gap:4px}
+.schedule-datebar .ib{min-width:36px;min-height:36px}
+.wstrip{gap:6px;margin-bottom:14px;padding:5px;border:1px solid var(--ln);border-radius:18px;background:var(--sf)}
+.wd{position:relative;min-height:66px;padding:8px 2px;border-radius:13px;gap:5px}
+.wd small{font-size:11px;font-weight:600}
+.wd b{font-size:16px}
+.wd i{width:5px;height:5px;border-radius:50%;background:var(--pri);display:block}
+.wd.sel i{background:var(--onpri)}
+.wd:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+.schedule-summary{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}
+.schedule-summary span{padding:6px 10px;border:1px solid var(--ln);border-radius:999px;background:var(--sf);color:var(--mut);font-size:11px}
+.schedule-summary b{color:var(--ink);font-size:12px;margin-right:3px}
+.schedule-list-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 10px}
+.schedule-list-heading>b{font-size:15px}
+.schedule-list-heading>span{font-size:11px;color:var(--mut)}
+.schedule-items{display:grid;gap:8px}
+.tr{display:flex;gap:10px;align-items:stretch;margin:0;min-width:0}
+.tt{width:68px;flex:none;padding:13px 2px 0 0;text-align:right;font-size:11px;line-height:1.35;font-weight:700;color:var(--mut)}
+.ev2{min-height:64px;padding:11px 13px;gap:11px;border:1px solid var(--ln);box-shadow:none;border-radius:15px}
+.ev2.nx{border-color:color-mix(in srgb,var(--pri) 45%,var(--ln));background:var(--sage)}
+.ev2 .ib2{width:36px;height:36px}
+.ev2 b{font-size:13px;line-height:1.35}
+.ev2 small{font-size:11px;margin-top:3px}
+.anytime-row .tt{font-size:10px}
+.next-row .tt{color:var(--pri)}
+@media(max-width:420px){
+ .schedule-head h2{font-size:27px}
+ .wstrip{gap:3px;padding:4px}
+ .wd{min-height:62px;border-radius:11px}
+ .tt{width:60px;font-size:10px}
+ .ev2{padding:10px;gap:9px}
+ .schedule-summary{gap:6px}
+ .schedule-summary span{padding:6px 8px}
+}
+@media(prefers-reduced-motion:reduce){.schedule-items *{scroll-behavior:auto}}
 </style></head><body>
 <section class="intro-screen" id="intro-screen" hidden aria-labelledby="intro-title">
  <form class="intro-panel" id="intro-form">
@@ -1000,12 +1042,39 @@ dashboard(){const n=today(),ws=weekStart(n),we=addDays(ws,6),h=new Date().getHou
  <div class="pj">${pj}</div>
  <section class="dash-banner tasks-banner"><div><span class="eyebrow">One step at a time</span><h3>Remaining tasks</h3><p>${RT.length} task${RT.length===1?'':'s'} left to complete.</p></div><a href="#tasks">View tasks ›</a></section>
  <div class="card list">${RT.length?RT.slice(0,6).map(taskLine).join(''):empty('All caught up. Add a task whenever you need one.')}</div><p class="hand">Better than yesterday</p>`},
-schedule(){const n=today(),ws=weekStart(C.d),d=D(C.d),it=itemsOn(C.d),now=ldt(new Date()).slice(11);
- const strip=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((l,i)=>{const k=addDays(ws,i);return `<button class="wd${k===C.d?' sel':''}${k===n?' td':''}" data-a="sday" data-id="${k}"><small>${l}</small><b>${+k.slice(8)}</b></button>`}).join('');
- const tm=x=>{if(!x.tm)return 'Anytime';const[hh,mm]=x.tm.split(':');return ((+hh%12)||12)+':'+mm+' '+(+hh<12?'AM':'PM')};
- const nx=C.d===n?it.findIndex(x=>x.tm&&x.tm>=now&&!x.done):-1,kind={task:'Task',rem:'Reminder',ev:'Event'};
- const rows=it.length?it.map((x,i)=>`<div class="tr"><span class="tt">${tm(x)}</span><button class="ev2${i===nx?' nx':''}${x.done?' dn':''}" data-a="${{task:'tview',rem:'redit',ev:'eedit'}[x.ty]}" data-id="${x.id}"><span class="ib2">${ic({task:'tasks',rem:'reminders',ev:'calendar'}[x.ty],18)}</span><span class="grow"><b>${esc(x.t)}</b><small>${kind[x.ty]}</small></span>${ic('right',16)}</button></div>`).join(''):empty('Nothing planned for this day. Tap + to add an event.');
- return `<h2 style="margin:4px 0 2px">Schedule</h2><p class="mut" style="margin:0">Plan today. Build tomorrow.</p><div class="sm2"><b>${d.toLocaleDateString(undefined,{month:'long',year:'numeric'})}</b><button class="ib" data-a="swk" data-d="-1" aria-label="Previous week">‹</button><button class="ib" data-a="swk" data-d="1" aria-label="Next week">›</button><button class="btn sm" data-a="stoday">Today</button></div><div class="wstrip">${strip}</div>${rows}`},
+schedule(){
+ const n=today(),ws=weekStart(C.d),d=D(C.d),it=itemsOn(C.d),now=ldt(new Date()).slice(11);
+ const strip=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((l,i)=>{
+  const k=addDays(ws,i),count=itemsOn(k).length;
+  return `<button class="wd${k===C.d?' sel':''}${k===n?' td':''}${count?' has-items':''}" data-a="sday" data-id="${k}" aria-label="${D(k).toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}, ${count} scheduled item${count===1?'':'s'}" aria-pressed="${k===C.d?'true':'false'}"><small>${l}</small><b>${+k.slice(8)}</b>${count?`<i aria-hidden="true"></i>`:''}</button>`
+ }).join('');
+ const tm=x=>{
+  if(!x.tm)return 'Anytime';
+  const[hh,mm]=x.tm.split(':');
+  return ((+hh%12)||12)+':'+mm+' '+(+hh<12?'AM':'PM');
+ };
+ const nx=C.d===n?it.findIndex(x=>x.tm&&x.tm>=now&&!x.done):-1;
+ const kind={task:'Task',rem:'Reminder',ev:'Event'};
+ const rows=it.length?it.map((x,i)=>`<div class="tr${i===nx?' next-row':''}${!x.tm?' anytime-row':''}">
+  <span class="tt">${tm(x)}</span>
+  <button class="ev2${i===nx?' nx':''}${x.done?' dn':''}" data-a="${{task:'tview',rem:'redit',ev:'eedit'}[x.ty]}" data-id="${x.id}">
+   <span class="ib2">${ic({task:'tasks',rem:'reminders',ev:'calendar'}[x.ty],18)}</span>
+   <span class="grow"><b>${esc(x.t)}</b><small>${kind[x.ty]}${x.ty==='task'&&x.priority&&x.priority!=='medium'?' · '+esc(x.priority)+' priority':''}</small></span>
+   ${ic('right',16)}
+  </button>
+ </div>`).join(''):empty('Nothing planned for this day. Add a task, event or reminder to get started.');
+ const completed=it.filter(x=>x.done).length;
+ const timed=it.filter(x=>x.tm).length;
+ return `<section class="schedule-head">
+  <div><span class="schedule-kicker">YOUR WEEK, AT A GLANCE</span><h2>Schedule</h2><p class="mut">${d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})}</p></div>
+  <button class="btn sm" data-a="stoday">Today</button>
+ </section>
+ <div class="schedule-datebar"><b>${d.toLocaleDateString(undefined,{month:'long',year:'numeric'})}</b><div class="row"><button class="ib" data-a="swk" data-d="-1" aria-label="Previous week">‹</button><button class="ib" data-a="swk" data-d="1" aria-label="Next week">›</button></div></div>
+ <div class="wstrip">${strip}</div>
+ <section class="schedule-summary"><span><b>${it.length}</b> planned</span><span><b>${timed}</b> timed</span><span><b>${completed}</b> completed</span></section>
+ <div class="schedule-list-heading"><b>Day plan</b><span>${it.length?'Select an item to edit':'A clear day'}</span></div>
+ <div class="schedule-items">${rows}</div>`
+},
 tasks(){
  const total=S.tasks.length,done=S.tasks.filter(t=>t.done).length,active=total-done,late=S.tasks.filter(t=>!t.done&&status(t)==='overdue').length;
  return `<section class="task-overview"><div class="task-overview-copy"><span class="task-eyebrow">STAY ON TRACK</span><h2>Your tasks, in focus.</h2><p>Keep priorities clear and make steady progress.</p></div><div class="task-overview-stats"><div><b>${active}</b><span>Active</span></div><div><b>${done}</b><span>Completed</span></div><div><b>${late}</b><span>Overdue</span></div></div></section><div class="task-tools"><label class="srch">${ic('search')}<input id="q" type="search" placeholder="Search your tasks" value="${esc(Q.q)}" aria-label="Search tasks"></label><select data-f="pri" aria-label="Filter by priority"><option value="">All priorities</option>${opts(PRI,Q.pri)}</select><select data-f="sort" aria-label="Sort tasks">${opts([['manual','Manual order'],['due','By deadline'],['pri','By priority']],Q.sort)}</select></div><div class="task-filters">${['all','pending','overdue','upcoming','completed'].map(f=>`<button class="task-filter${Q.f===f?' on':''}" data-a="tf" data-id="${f}">${f}<span>${f==='all'?total:f==='pending'?active:f==='overdue'?late:f==='completed'?done:S.tasks.filter(t=>!t.done&&status(t)==='upcoming').length}</span></button>`).join('')}</div><div class="task-list-heading"><b>Task list</b><span>${Q.f==='all'?'All your tasks':Q.f[0].toUpperCase()+Q.f.slice(1)}</span></div><div class="card list task-list" id="list">${listHtml()}</div>`},
